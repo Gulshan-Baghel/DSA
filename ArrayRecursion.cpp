@@ -157,17 +157,64 @@ void SelectionRecursion(vector<int> &vec, int len, int start, int large)
         SelectionRecursion(vec, --len, 1, 0);
     }    
 }
+
+vector<int> mergesort(vector<int> vec)
+{
+    if(vec.size() == 1)
+    {
+        return vec;
+    }
+
+    int mid = vec.size()/2;
+    vector<int> vec1(vec.begin(), vec.begin()+mid);
+    vector<int> Ans1 = mergesort(vec1);
+    
+    vector<int> vec2(vec.begin()+mid, vec.end());
+    vector<int> Ans2 = mergesort(vec2);
+
+    int i = 0, j = 0;
+
+    vector<int> Ans;
+    while (i < Ans1.size() && j < Ans2.size())
+    {
+        if(Ans1[i] < Ans2[j])
+        {
+            Ans.push_back(Ans1[i]);
+            i++;
+        }
+        else
+        {
+            Ans.push_back(Ans2[j]);
+            j++;
+        }
+    }
+    
+    while(i != Ans1.size())
+    {
+        Ans.push_back(Ans1[i]);
+        i++;
+    }
+
+    while(j != Ans2.size())
+    {
+        Ans.push_back(Ans2[j]);
+        j++;
+    }
+
+    return Ans;    
+}
 int main()
 {
-    vector<int> vec = {6,8,9,2,3,5,6,7,8,12};
+    vector<int> vec = {8,3,3,3,3,9,1,4,12,5,6};
     
-    SelectionRecursion(vec, vec.size(), 1, 0);
+    //SelectionRecursion(vec, vec.size(), 1, 0);
+    vector<int> Ans = mergesort(vec);
 
-    for (auto &&i : vec)
+    for (auto &&i : Ans)
     {
         cout << i << " ";
     }
     
-    
+    cout << endl;
     return 0;
 }
