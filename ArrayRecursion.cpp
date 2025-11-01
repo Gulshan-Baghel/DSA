@@ -203,14 +203,110 @@ vector<int> mergesort(vector<int> vec)
 
     return Ans;    
 }
+
+void merger(vector<int>&vec, int start, int mid, int end)
+{
+    vector<int> Ans;
+    int i = start;
+    int j = mid;
+    //int k = 0;
+
+    while(i < mid && j < end)
+    {
+        if(vec[i] < vec[j])
+        {
+            Ans.push_back(vec[i]);            
+            i++;
+        }
+        else
+        {
+            Ans.push_back(vec[j]);
+
+            j++;
+        }
+    }
+
+    while (i < mid)
+    {
+        Ans.push_back(vec[i]);
+        i++;
+    }
+    
+    while (j < end)
+    {
+        Ans.push_back(vec[j]);
+        j++;
+    }
+
+    for(int k = 0; k < Ans.size(); k++)
+    {
+        vec.at(start+k) = Ans.at(k);
+    }
+}
+void inplaceMergersort(vector<int>& vec, int start, int end)
+{
+    if(end - start == 1)
+    {
+        return;
+    }
+
+    int mid = start + (end - start)/2;
+
+    inplaceMergersort(vec, start, mid);
+    inplaceMergersort(vec, mid, end);
+
+    merger(vec, start, mid, end);
+}
+
+void quicksort(vector<int>& vec, int low, int high)
+{
+    if (low >= high)
+    {
+        return;
+    }
+
+    int s = low;
+    int e = high;
+
+    int mid = s + (e-s)/2;
+    int pivot = vec[mid];
+    while (s <= e)
+    {
+        while (vec[s] < pivot)
+        {
+            s++;
+        }
+
+        while (vec[e] > pivot)
+        {
+            e--;
+        }
+
+        if(s<=e)
+        {
+            int temp = vec[s];
+            vec[s] = vec[e];
+            vec[e] = temp;
+            s++;
+            e--;
+        }
+        
+    }
+
+    quicksort(vec, low, e);
+    quicksort(vec, s, high);
+    
+}
 int main()
 {
-    vector<int> vec = {8,3,3,3,3,9,1,4,12,5,6};
+    vector<int> vec = {2,1,3,5,4};
     
     //SelectionRecursion(vec, vec.size(), 1, 0);
-    vector<int> Ans = mergesort(vec);
+    //vector<int> Ans = mergesort(vec);
+    //inplaceMergersort(vec, 0, vec.size());
+    quicksort(vec, 0, vec.size()-1);
 
-    for (auto &&i : Ans)
+    for (auto &&i : vec)
     {
         cout << i << " ";
     }
